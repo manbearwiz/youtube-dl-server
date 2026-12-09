@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-yt-dlp = ["yt-dlp[default]>=2026.11.23"]
+yt-dlp = ["yt-dlp[default]>=2026.12.06"]
 youtube-dl = ["youtube-dl>=2021.12.17"]
 
 [project.scripts]
