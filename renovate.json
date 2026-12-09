@@ -1,0 +1,9 @@
+{
+  "packageRules": [
+    {
+      "matchManagers": ["pep621"],
+      "matchPackageNames": ["yt-dlp"],
+      "rangeStrategy": "update-lockfile"
+    }
+  ]
+}
