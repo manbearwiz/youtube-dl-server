@@ -7,4 +7,4 @@ starlette==1.10.0
 # platforms this image builds for, so those platforms get plain uvicorn.
 uvicorn[standard]==0.54.0; platform_machine == 'x86_64'
 uvicorn==0.54.0; platform_machine != 'x86_64'
-yt-dlp[default]==2026.10.26
+yt-dlp[default]==2026.12.6
