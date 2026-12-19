@@ -136,31 +136,21 @@ def buildProductionImages() {
             docker login --username "$DOCKERHUB_CREDENTIALS_USR" --password-stdin <<< "$DOCKERHUB_CREDENTIALS_PSW"
         fi
 
-        for downloader in yt-dlp youtube-dl; do
-            publish_args=()
-            if [[ -n "$version" ]]; then
-                publish_args=(--push --tag "$repository:$version-$downloader")
-                if [[ "$downloader" == yt-dlp ]]; then
-                    publish_args+=(--tag "$repository:$version")
-                fi
-            fi
+        publish_args=()
+        if [[ -n "$version" ]]; then
+            publish_args=(--push --tag "$repository:$version" --tag "$repository:$version-yt-dlp")
+        fi
 
-            docker buildx build \\
-                --pull \\
-                --builder "$BUILDX_BUILDER" \\
-                --platform linux/amd64,linux/arm64,linux/arm/v7 \\
-                --build-arg "YDLS_RELEASE_DATE=$release_date" \\
-                --build-arg "YOUTUBE_DL=$downloader" \\
-                --build-arg ATOMICPARSLEY=1 \\
-                "${publish_args[@]}" .
-        done
+        docker buildx build \\
+            --pull \\
+            --builder "$BUILDX_BUILDER" \\
+            --platform linux/amd64,linux/arm64,linux/arm/v7 \\
+            --build-arg "YDLS_RELEASE_DATE=$release_date" \\
+            --build-arg YOUTUBE_DL=yt-dlp \\
+            --build-arg ATOMICPARSLEY=1 \\
+            "${publish_args[@]}" .
 
         if [[ -n "$version" ]]; then
-            docker buildx imagetools create \\
-                --builder "$BUILDX_BUILDER" \\
-                --tag "$repository:youtube-dl" \\
-                --tag "$repository:youtube-dl_atomicparsley" \\
-                "$repository:$version-youtube-dl"
             docker buildx imagetools create \\
                 --builder "$BUILDX_BUILDER" \\
                 --tag "$repository:yt-dlp" \\

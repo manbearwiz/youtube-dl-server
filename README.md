@@ -21,8 +21,13 @@ For easier deployment, a docker image is available on
 [dockerhub](https://hub.docker.com/r/nbr23/youtube-dl-server):
 
 - `nbr23/youtube-dl-server:yt-dlp` or simply `nbr23/youtube-dl-server` to use `yt-dlp`
-- `nbr23/youtube-dl-server:youtube-dl` to use `youtube-dl`. Note that the latest release of `youtube-dl` is pretty [outdated](https://github.com/ytdl-org/youtube-dl/releases/tag/2021.12.17).
-- Pin a release with `nbr23/youtube-dl-server:1.2.0` or `:1.2.0-yt-dlp` for yt-dlp, or `nbr23/youtube-dl-server:1.2.0-youtube-dl` for youtube-dl.
+- Pin a release with `nbr23/youtube-dl-server:1.2.0` or `:1.2.0-yt-dlp`.
+
+`youtube-dl` images are no longer published. To use `youtube-dl`, build the image yourself:
+
+```shell
+docker build --build-arg YOUTUBE_DL=youtube-dl -t youtube-dl-server:youtube-dl .
+```
 
 ### Docker CLI
 

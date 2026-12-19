@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 yt-dlp = ["yt-dlp[default]>=2026.12.06"]
-youtube-dl = ["youtube-dl>=2021.12.17"]
+youtube-dl = ["youtube-dl"]
 
 [project.scripts]
 youtube-dl-server = "ydl_server.__main__:main"
@@ -24,6 +24,9 @@ youtube-dl-server = "ydl_server.__main__:main"
 [project.urls]
 homepage = "https://github.com/nbr23/youtube-dl-server"
 repository = "https://github.com/nbr23/youtube-dl-server"
+
+[tool.uv.sources]
+youtube-dl = { git = "https://github.com/ytdl-org/youtube-dl", rev = "41b8560994f9c9a6d1591cd48e0b5d768634b100" }
 
 [dependency-groups]
 dev = ["ruff"]

@@ -20,7 +20,7 @@ ENV PYTHON_ENV="/usr/local/python-env" \
     UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1
 
-RUN apk add --no-cache g++ && pip install uv --break-system-packages
+RUN apk add --no-cache g++ git && pip install uv --break-system-packages
 WORKDIR /build
 COPY ./pyproject.toml ./uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project

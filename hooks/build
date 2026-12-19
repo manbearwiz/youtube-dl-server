@@ -1,14 +1,11 @@
 #!/bin/bash
 
 
-YOUTUBE_DL="youtube-dl"
+YOUTUBE_DL="yt-dlp"
 ATOMICPARSLEY=0
 
 IFS='_' read -ra DOCKER_TAGS <<< "$DOCKER_TAG"
 
-if [ "${DOCKER_TAGS[0]}" == "youtube-dl" ] || [ "${DOCKER_TAGS[0]}" == "youtube-dlc" ]; then
-  YOUTUBE_DL="${DOCKER_TAGS[0]}"
-fi
 if [ "${#DOCKER_TAGS[1]}"  -gt 0 ] && [ "${DOCKER_TAGS[1]}" == "atomicparsley" ]; then
   ATOMICPARSLEY=1
 fi
