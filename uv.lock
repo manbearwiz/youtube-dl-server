@@ -956,7 +956,7 @@ source = { git = "https://github.com/ytdl-org/youtube-dl?rev=41b8560994f9c9a6d15
 
 [[package]]
 name = "youtube-dl-server"
-version = "1.5.0"
+version = "1.6.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiofiles" },
