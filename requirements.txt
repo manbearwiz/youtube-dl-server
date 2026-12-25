@@ -1,7 +1,7 @@
 aiofiles==25.1.0
 Jinja2==3.1.6
 python-multipart==0.0.35
-starlette==1.10.0
+starlette==1.11.2
 # Kept as two conditionals even though both now pin the same version: the
 # [standard] extras (uvloop, httptools) have no wheels for the non-x86_64
 # platforms this image builds for, so those platforms get plain uvicorn.
